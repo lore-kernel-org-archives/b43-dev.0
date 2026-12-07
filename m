@@ -2,71 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC7F606A322
-	for <b43-dev@archiver.kernel.org>; Wed,  2 Dec 2026 01:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91143606A31F
+	for <b43-dev@archiver.kernel.org>; Mon,  7 Dec 2026 01:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MwUKkIsQ;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=trust.mailmsg.net header.i=@trust.mailmsg.net header.a=rsa-sha256 header.s=tps-dkim header.b=ggZb8OiB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wjGzQegB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=speedmail.ch header.i=@speedmail.ch header.a=rsa-sha256 header.s=dkim header.b=t/jQZpIX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Date:Message-ID:Subject:To:From:
-	List-Unsubscribe-Post:MIME-Version:Reply-To:Cc:Content-ID:Content-Description
-	:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Owner;
-	bh=QkE5o45N26y3vhV2ESpgjaKfOonY5TJh3hHsEcnYGDE=; b=MwUKkIsQsmQWxjsJpFGMQzbEWL
-	rwTxfvuspql3cpcYSWST6M21yVzsglAT70L+uLueOHHy5sVv7IlSBncFMQhfjl/JwDuSYIj47xzLB
-	c+oyuwOqjLGwTVrwi1ahrDM3xWAAvxDmjA2gB2oh13vCp2yRw+K5QMp32xF05f/cIbAD92DKOEsuk
-	42TZpI+DaQGzPnhAO9cS00x8Q5Er8ymBCkQAAvLi0tlklx6qRsShKKg5QGqGoRbn9W/1fEMIvxcJB
-	KhAD12yEF9XKTKfpvmm3/BintZOAShdQ+utwgqYxIb7uVB1sTZgTg3860YF+3onvzfwtNB2uok3RV
-	X28tqGCg==;
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:To:From:Subject:
+	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
+	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=/pLEuiT4bElzeL8891mciNpjAJU+xzMZrfd5F3ATE4g=; b=wjGzQegBxhAzwcgHPGI7V71G/H
+	eS0XeDY6hv2yqTDSlsy0Z/iuBxjWDOTm5kDTVoH2ndku6YiCnULbOnSkuwlfXRj/6PV/+vlzz8oKa
+	/Ix2gEnFlHWmHccbEe5beqTl8i3CZfeI+lYRTzNOSkGKPsBQqqeHeCbLMSPLYfZUYJrjYOT7irHkZ
+	ttZDv4NToZV/X3sWEqhiGbQIq4QjxSMOtXNV1WVmMZ+SapSncLaAW0I+DxI14h+tmdJrF1Z+VIcA5
+	NfiWQYNgck82jRkVPgve5knsBAj8GZ7YPHGegAQy0wNTf02Ie+kdJGws23qtvqbH7b915XuMSexjW
+	aTeRayjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYZ4s-00000009rzK-2ukK;
-	Wed, 02 Dec 2026 01:24:10 +0000
-Received: from blh4.eipalloc-0f7f6f5e6a725325f.mailmsg.net ([176.34.35.251])
+	id 1xaNAs-00000004I2G-3swN;
+	Mon, 07 Dec 2026 01:05:50 +0000
+Received: from mail.speedmail.ch ([89.117.60.245])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYZ4m-00000009ryn-2JEa
+	id 1xaNAk-00000004I0c-3VSO
 	for b43-dev@lists.infradead.org;
-	Wed, 02 Dec 2026 01:24:06 +0000
-Received: by blh4.eipalloc-0f7f6f5e6a725325f.mailmsg.net (ESMTPstandard, from userid 0)
-	id 4jfKm11V4kz1L; Wed,  2 Dec 2026 01:24:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=trust.mailmsg.net;
- h=Content-Type: Date: Message-ID: Subject: To: From: List-Unsubscribe:
- List-Unsubscribe-Post: MIME-Version: Content-Transfer-Encoding: from:
- sender: sender: reply-to: reply-to: subject: date: message-id: to: cc: cc:
- bcc: bcc: mime-version: content-type: content-transfer-encoding:
- content-id: content-id: content-description: content-description:
- resent-date: resent-date: resent-from: resent-from: resent-sender:
- resent-sender: resent-to: resent-to: resent-cc: resent-cc:
- resent-message-id: resent-message-id: in-reply-to: in-reply-to:
- references: references: list-id: list-id: list-help: list-help:
- list-unsubscribe: list-unsubscribe-post: list-subscribe: list-subscribe:
- list-post: list-post: list-owner: list-owner: list-archive: list-archive;
- q=dns/txt; s=tps-dkim; t=1796169822; x=1796198622;
- bh=6z+b802Bf4Tfv479IVh0m7JrfD56jcZrwWhAAJyJGlc=;
- b=ggZb8OiBwYQzKHpZ6hym8jbGLE5bgr3FuCOw0G9IOos9bQ6krPkbFi/Be3bhMXwIGB4Rv8pJN
- ubnoPg0Iq0+IVhkaqRvH/O06o4bF0zChI32f7Y5xHrJWIJz4/1SuxiaSNCjQBVQjKw78ohbW7lG
- YW0L6BQBoCn0p8i72nQ/UmwvgbBv2sPqGpXj0ORItuoTYSG1k5P8Ys0v+8w8Hm9UWhrQVgYdm4X
- /106qFHJRDG1hEnsqAp/RlvLSSSS0P1N2d90QD7dr13Lv1ch4bWmaFfwcpAUw0AWLqZnNHNxgKN
- 1GMHzsUI8EuaCVdV7ZiMCvMBWlakbgbPl6/7XiJhlYYw==
-X-Listid: Publication-a9b3a66d55024042ade06f37418ed2a0
+	Mon, 07 Dec 2026 01:05:44 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 42C19403BA;
+	Mon, 07 Dec 2026 02:05:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=speedmail.ch;
+	s=dkim; t=1796605533; h=from:subject:date:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=TjO6ssmVfvFBP2bcrH7w+ElESelhoMzsq49YyJnQujQ=;
+	b=t/jQZpIXPqXShDLikZaD1UmAUCb4y7MOqvjR6PtsbPZSM2Qp1RcYjQWcnEb1apht2RpvBD
+	k7MmQudDIyDhf8OXPN9ABSsSI0XKQjJmdbTbtd9nnWF7XemtbBdmpGycXksOBouRBCLt/j
+	3XrM7ekKV4IJlPYa8Ka6JjWG03MoDr2SmCEHF1JqpMhx/ExCcPiIpWaQYHCrPyHuTt6C1A
+	QF7I4I6KGwqoNdWtkCvH8xwukps3NaSP2Fz92DmmRzDgrw11zlBlg3hgvCc74ZrB73wNrC
+	D6w6PdHuaffGJhoh1Tsv1c+m4bQFnhU2FadUAl26wJnOGDw4kLMnRnBXoZcNbQ==
+Message-ID: <92291c266ad4cba3a597cdad798912754597c268.camel@speedmail.ch>
+Subject: [BUG] b43: N-PHY on 5 GHz keeps the 20 us slot time from the
+ initvals
+From: Patrick Kormann <pkormann@speedmail.ch>
+To: linux-wireless@vger.kernel.org, b43-dev@lists.infradead.org
+Date: Mon, 07 Dec 2026 02:05:42 +0100
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-List-Unsubscribe-Post: List-Unsubscribe=One-Click
-X-Ip-Auth: cb3-702213c020075b15efb42a192acd1c7d5bbfd0ebe85a47718a41b-e919747ecc71
-From: =?UTF-8?B?5bCx5Yq056e76KGM5pSv5o+05LqL5qWtIOiqrA==?=
- =?UTF-8?B?5piO5Lya?= <info@fc-seminar-online.jp>
-To: b43-dev@lists.infradead.org
-Subject: =?UTF-8?B?6Zqc5a6z6ICF44Gu5bCx5Yq044KS5pSv5o+044CC?=
- =?UTF-8?B?5paw6KaP6ZaL5qWt44OR44O844OI44OK44O85Yuf?= =?UTF-8?B?6ZuG?=
-Message-ID: <4LilwObXC0JqXp8oE8L1ut-1796169784946@fc-seminar-online.jp>
-Date: Wed, 02 Dec 2026 00:03:04 +0000
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_172404_695929_B97F341F 
-X-CRM114-Status: UNSURE (   2.17  )
+X-CRM114-CacheID: sfid-20261206_170543_045154_388D8469 
+X-CRM114-Status: UNSURE (   6.87  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: 0.3 (/)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: b43-dev@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,71 +63,67 @@ List-Post: <mailto:b43-dev@lists.infradead.org>
 List-Help: <mailto:b43-dev-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/b43-dev>,
  <mailto:b43-dev-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "b43-dev" <b43-dev-bounces@lists.infradead.org>
-X-Spam-Status: No, score=0.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_LANGUAGE_BODY
-	autolearn=no autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-44CACuOAgOW6leWgheOBhOekvuS8mumcgOimgeOBqOOAgeWFrOeahOe1puS7mOOBq+WfuuOBpeOB
-jwrjgIDlronlrprnmoTlj47nm4rjg6Ljg4fjg6vjgpLjgoLjgaQK44CACuOAgOWOmuWKtOecgeio
-seiqjeWPryDjgIzlsLHlirTnp7vooYzmlK/mj7TjgI3kuovmpa3jga4K44CA5paw6KaP6ZaL5qWt
-44OR44O844OI44OK44O844KS5Yuf6ZuG44GX44Gm44GE44G+44GZ44CCCuOAgArjgIAK44CA4peH
-77yR44Ko44Oq44Ki77yR5LyB5qWt5qeY6ZmQ5a6a44Gu44Ko44Oq44Ki44OR44O844OI44OK44O8
-5Yi244Go44Gq44KK44G+44GZ4peHCgrjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDjgIDj
-gJzli5/pm4bjgqjjg6rjgqLjgJwK44CA44CA44CA5YyX5rW36YGT77yP6Z2S5qOu55yM77yP5bKp
-5omL55yM77yP5a6u5Z+O55yM77yP56eL55Sw55yM77yP5bGx5b2i55yM77yP56aP5bO255yMCuOA
-gOOAgOOAgOiMqOWfjuecjO+8j+agg+acqOecjO+8j+e+pOmmrOecjO+8j+WfvOeOieecjO+8j+WN
-g+iRieecjO+8j+adseS6rOmDve+8j+elnuWliOW3nQoK44CA44CA44CA5paw5r2f55yM77yP5a+M
-5bGx55yM77yP55+z5bed55yM77yP56aP5LqV55yM77yP5bGx5qKo55yM77yP6ZW36YeO55yM77yP
-6Z2Z5bKh55yM77yP5oSb55+l55yMCgrjgIDjgIDjgIDkuInph43nnIzvvI/mu4vos4DnnIzvvI/k
-uqzpg73lupzvvI/lpKfpmKrlupzvvI/lhbXluqvnnIzvvI/lkozmrYzlsbEK44CA44CA44CA6bOl
-5Y+W55yM77yP5bO25qC555yM77yP5bKh5bGx55yM77yP5bqD5bO255yM77yP5bGx5Y+j55yMCgrj
-gIDjgIDjgIDlvrPls7bnnIzvvI/pppnlt53nnIzvvI/mhJvlqpvnnIzvvI/pq5jnn6XnnIwK44CA
-44CA44CA56aP5bKh55yM77yP5L2Q6LOA55yM77yP6ZW35bSO55yM77yP54aK5pys55yM77yP5aSn
-5YiG55yM77yP5a6u5bSO55yM77yP6bm/5YWQ5bO277yP5rKW57iE55yMCuOAgArilI/ilIHilIHi
-lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
-lIHilIHilIHilIHilIHilIHilIEK4pSDIOWOmuWKtOecgeioseiqjeWPr+S6i+alreOAgO+8oDEy
-LzExKOmHkSkgWm9vbemWi+WCrArilJfilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
-lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEK44CACuOA
-gOOAgOOAgOOAgOOAgCAgICDiiJLjgIDvvJHjgqjjg6rjgqLvvJHkvIHmpa0g6ZmQ5a6a44CA4oiS
-CuOAgArjgIDjgIDjgIDjgIDjgIDjgIDlpKfkurrjga7nmbrpgZTpmpzlrrPjga7lg43jgY/jgpLm
-lK/mj7TjgZnjgosK44CAIOWwseWKtOenu+ihjOaUr+aPtOS6i+alreOAjOODh+OCo+ODvOOCreOD
-o+ODquOCoiBJVOOCqOOCreOCueODkeODvOODiOOAjQrjgIAK44CA44CA44CA44CA44CA44CAIOaW
-sOimj+mWi+alreODkeODvOODiOODiuODvOWLn+mbhuiqrOaYjuS8mgrjgIDjgIDjgIDjgIDjgIBo
-dHRwczovL2RlY29ib2NvLWZjLmpwL2RjYXJlZXItaXQvCgrjgIDjgIDjgIDjgIDjgIDjgIDjgIDj
-gIAg44CA44CA4oCVIOaPkOS+myDigJUK44CA44CA44CA44CA44CA44CAIOOAgOODh+OCs+ODnOOC
-s+ODmeODvOOCueagquW8j+S8muekvgrjgIAKLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQrjgIAK44CACuOAgOOBhOOBpOOCguOBiuS4luip
-seOBq+OBquOCiuOBvuOBmeOAggrjgIDjgIAK44CA5Y6a5Yq055yB6KqN5Y+v44Gu44CM5bCx5Yq0
-56e76KGM5pSv5o+05LqL5qWt44CN44GuCuOAgOaWsOimj+mWi+alreODkeODvOODiOODiuODvOOC
-kuWLn+mbhuOBmeOCiwrjgIAK44CA44Kq44Oz44Op44Kk44Oz6Kqs5piO5Lya44Gu44GU5qGI5YaF
-44Gr44Gk44GN44GU6YCj57Wh5beu44GX5LiK44GS44G+44GX44Gf44CCCuOAgArjgIAK44CA5pys
-5LqL5qWt44Gv44CB5YWs55qE57Wm5LuY44Gr5Z+644Gl44GP5a6J5a6a55qE44Gq5Y+O55uK44Oi
-44OH44Or44GoCuOAgOekvuS8mumcgOimgeOBruaLoeWkp+OBqOWItuW6puOBruaUr+OBiOOBq+OC
-iOOCiuOAgQrjgIDmma/msJflpInli5Xjga7lvbHpn7/jgpLlj5fjgZHjgavjgY/jgYTjgajjgZXj
-gozjgabjgYTjgb7jgZnjgIIK44CACuOAgArjgIDnibnliKXjgarmpa3nlYzntYzpqJPjga/kuI3o
-poHjgafjgIHmnKrntYzpqJPjgYvjgonjgafjgoLlronlv4PjgZfjgaYK44CA44K544K/44O844OI
-44GE44Gf44Gg44GR44KL44K144Od44O844OI5L2T5Yi244KS44GU55So5oSP44GX44Gm44GK44KK
-44G+44GZ44CCCgrjgIDoqbPntLDjga/jgZPjgaHjgonvvJ7jgIBodHRwczovL2RlY29ib2NvLWZj
-LmpwL2RjYXJlZXItaXQvCuOAgArjgIAK44CA5Lit6ZW35pyf44Gn6IWw44KS5o2u44GI44Gm5Y+W
-44KK57WE44KB44KL44CB5paw44Gf44Gq44OT44K444ON44K544KS44GK5o6i44GX44Gu5pa544Gv
-CuOAgOOBnOOBsuOBk+OBruapn+S8muOBq+OCquODs+ODqeOCpOODs+iqrOaYjuS8muOCkuOBlOim
-luiBtOOBj+OBoOOBleOBhOOAggrjgIAK4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
-4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB4pSB
-4pSBCuOAgOWwseWKtOenu+ihjOaUr+aPtOS6i+alreOAgEZD6Kqs5piO5Lya5LqL5YuZ5bGACuOA
-gOmbu+ipse+8mjAxMjAtODg5LTg1OQrjgIDkvY/miYDvvJrmnbHkuqzpg73kuK3lpK7ljLrpioDl
-uqc3LTEzLTYK4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV
-4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCV4oCVCuOAgOacrOODoeOD
-vOODq+OBruOBlOS4jeimgeOBquaWueOBq+OBr+Wkp+WkieOBlOi/t+aDkeOCkuOBiuOBi+OBkeOB
-hOOBn+OBl+OBvuOBl+OBn+OAggrjgIDkuIvoqJjjgqLjg4njg6zjgrnjgojjgorjgIHjgYrmiYvn
-tprjgY3jgpLjgYrpoZjjgYTjgYTjgZ/jgZfjgb7jgZnjgIIK44CA4pSX44CAaHR0cHM6Ly9kZWNv
-Ym9jby1mYy5qcC9tYWlsLwrilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHi
-lIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIHilIEKX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KYjQzLWRldiBtYWls
-aW5nIGxpc3QKYjQzLWRldkBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRl
-YWQub3JnL21haWxtYW4vbGlzdGluZm8vYjQzLWRldgo=
+
+Hello,
+
+I think b43 has a slot time bug on N-PHY cards on 5 GHz. I found it
+while
+fixing the same bug in the FreeBSD bwn driver, which shares b43's
+design.
+I have not tested it on Linux, so please treat it as a pointer, not as
+a
+verified Linux bug.
+
+b43_set_slot_time() in drivers/net/wireless/broadcom/b43/main.c returns
+early on 5 GHz:
+
+    if (b43_current_band(dev->wl) == NL80211_BAND_5GHZ)
+            return;
+    b43_write16(dev, B43_MMIO_IFSSLOT, 510 + slot_time);
+
+For N-PHY, b43 loads the same initvals for both bands (n0bsinitvals16).
+On a BCM43224 (N-PHY rev 6, radio 2056, core rev 23, firmware 666.2),
+those initvals leave the IFS slot register (0x684) at 0x212, i.e.
+510 + 20 us: the long 2.4 GHz slot. Nothing else in b43 writes it, so
+on
+5 GHz the card would back off with 20 us slots instead of 9 us.
+
+brcmsmac (brcms_b_update_slot_timing()) programs the register on both
+bands.
+
+In FreeBSD's bwn, setting 510 + 9 on 5 GHz (and shm 0x0010 = 9) roughly
+doubled TCP throughput in both directions on a busy 5 GHz channel
+(about 5 -> 10 Mbit/s with everything else unchanged).
+
+The FreeBSD fix, for reference:
+https://github.com/sirdir1972/freebsd-bwn-bcm43224-11n-fixes
+
+Possible fix for b43 (untested on Linux): for 5 GHz, write 510 + 9
+instead of returning, for example:
+
+    if (b43_current_band(dev->wl) == NL80211_BAND_5GHZ)
+            slot_time = 9;
+    b43_write16(dev, B43_MMIO_IFSSLOT, 510 + slot_time);
+
+I can test a patch on FreeBSD hardware only, but I'm happy to answer
+questions. The analysis was done with the help of an AI coding
+assistant;
+the register values above were measured on the real card.
+
+Regards,
+Patrick
+
+_______________________________________________
+b43-dev mailing list
+b43-dev@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/b43-dev
