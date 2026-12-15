@@ -2,109 +2,149 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AEB606A330
-	for <b43-dev@archiver.kernel.org>; Mon, 14 Dec 2026 03:25:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF6B606A31F
+	for <b43-dev@archiver.kernel.org>; Tue, 15 Dec 2026 19:49:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4ZqnVfGh;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ox8xdjW4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kf2M3DoF;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Gk9V5Lm5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Cc:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:Cc:Reply-To:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:From:Subject:
+	References:To:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TFes8CpGK7HG57Ps8sc/fKHQMi3VUJUGwCmKp69kaKY=; b=4ZqnVfGhRKgIGH/2OdGDRa66EV
-	xatbli0BA4GeCqVMw3/8Vc0upngnO9OXnLuXgcct0Mpo5vQkMiVIXpuwhVIp7usmv19n5H1ouae5x
-	bIigDF/HUKftiLE2NVLiplO4YSX29E8ylD2Gu5W6t2Xt8Aua9Bro4ubDC93+Tue1vISPGgJSPnvsD
-	+S0qwjrlzufg8TYRvRQn/I9SRMKfm947MMrxWyoYXsD7W+jGeyZGaIbzPqk5qscU23p1toRTcsxOb
-	kFtE8IdY0u3ofQPtL9x+APUiScB5SXzV3NFpVx2N2lIyp2PD21Ta7i73S95C6ulDcTyFbFXtvaH65
-	4Hn2gXOg==;
+	bh=QbxXFFXw/iM7Rnt2Evc64dXBkSXCPc42Y/mDM1Wq5tw=; b=kf2M3DoFYIcUQzXkbkMN7gHT7C
+	cdd7rWxUfS67JbqaPWBkSndRiJhcJBFKF2oSy4/dy6thS+0PMlgkCKW1ar4OLLhQy06/JC2LJoowo
+	P0IWoslfH9GhqrtYvJkMcsXdf15iNZMuNBgeJ7iYeSwC3q71Gw00gp+7mlJQOX/MMPUhCMW3A6dUx
+	3PiIrlOdeB2sg49NexzLIyVqZhaOvyByyXz3Fl01N5+qEQp9ZwbE/bN9CSFK/JKQPsNDknaiUA4Mm
+	Zhv85SqN9EamOeS/Og9ya8sqgEFjDUVqe1zbclowyduIdDZb8G6MvOajz0LWB2BRQCxTR/SbuPvWb
+	mihZAY0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcwgX-000000067FQ-1Kuc;
-	Mon, 14 Dec 2026 03:25:09 +0000
-Received: from mail-oa1-x2c.google.com ([2001:4860:4864:20::2c])
+	id 1xdYWn-0000000BVoC-0woH;
+	Tue, 15 Dec 2026 19:49:37 +0000
+Received: from mail-westeuropeazolkn190130003.outbound.protection.outlook.com ([2a01:111:f403:d201::3] helo=AM0PR02CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcwgU-000000067Es-2tlf
+	id 1xdYWh-0000000BVna-2XCB
 	for b43-dev@lists.infradead.org;
-	Mon, 14 Dec 2026 03:25:07 +0000
-Received: by mail-oa1-x2c.google.com with SMTP id 586e51a60fabf-48e9476e26aso1017660fac.3
-        for <b43-dev@lists.infradead.org>; Sun, 13 Dec 2026 19:25:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797218705; cv=none;
-        d=google.com; s=arc-20260327;
-        b=o4i4EOct6P4Wp8amCCV1+MTnTERhdiBiMotUBTcPK1Z7GmzngldNjCZJQsJiEKqL53
-         KbWw+CaUlLJW1LxYsQlcTPsagjYCFkmidBQOdDJzYjhdiKD6xNiW2l6LK80cc/YmSSp5
-         87CUZzth7cr5XpINDaHiRIR57wOuN3ohDYIgqkA1mn8llfxxjQ2sPTJ0KD7tX4zl6rZn
-         nb1Y4DXcmj4viMYJFpfXCELaxO9fB8U5D/BEotUkVT8qZQL/wDIrNDHEBy9qV3uKd6Zp
-         liKjRJq00G7qTR56VD7eigyIpwUly46OZUTmHnG8s6Tc6cVxs5P+jW2slk6/Y8cWkZoK
-         J0mw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=/2UCTjOBEngIFcnjq6iDrrOvXcx0gMd4Qz/PR7POWWc=;
-        fh=tNEzKrNQPPIVV6bAYOfn6OCrRW4kWk9ZjDsOkvOSVtY=;
-        b=pWjAjiZkFZWkZeojpqCnGqnjS23Ftru0bDgxoAnn0yu0Ov6YH6vhRO3f9WnIy42NUB
-         Slo+Z4keS4/dIkfKwVaduvGL4Vb6wMVljkefFfivennSUJf2LDAJhRmQ+F8utlTpW2pP
-         gmdN58p3eSyuLeImK0tyum7NNM5mR8DGSujhozhKYyL+1mHDzdcLmyF8exFOhEGRz+By
-         HcsYMKSL370FGb2sGCzp44gEz0Y51Nxi/iSNFc25C4+9tsbDrxzBr9guhJAnhwxmFPp/
-         6Th/+DkgRLBxolXTg+2kOVsk25B6fa+NkdmB01wV6N4AAn2brNVASuyM4I6LyOiY1dJH
-         7kmw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797218705; x=1797823505; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/2UCTjOBEngIFcnjq6iDrrOvXcx0gMd4Qz/PR7POWWc=;
-        b=Ox8xdjW4gyndCK/qNCkgJlUO6uFjlLQmEALUy6NdCxUX8L3ZKui6kaJBrLtPxbuOn7
-         iz60B0YSExm2yutn2IHKcpeZBmpUxBIRev5MWKr7Mrt4JVnu+JSS9nDJ9OvAzsUdgYXI
-         uSEA/rUSMW1YekK1B5Bmbemz8m/Bd1rVi7CchnWeN6FFZvsLUUc6Tdmfvl4X4hh9QmzS
-         yWP/il00SETUrNF4WeWOM4bSDWyTpYkBPT1V+8GWm57eXSYT7ZMTIPcdFikE1gclp7PD
-         mDpH1RqQ8atUixN9P//UhB/np1hQIU9OfH3PWNMXJGmC+DuUOJHfx9iNhd2vZAbmvzOf
-         MMfw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797218705; x=1797823505;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/2UCTjOBEngIFcnjq6iDrrOvXcx0gMd4Qz/PR7POWWc=;
-        b=GAA0+px7FSuY+GynX6AKEhyHQHl5g75kdCClj80dEr+wNQtwQE3bu/RBzA2kACIPEe
-         uiWfu7wUeAPkarCL6/SrD6laqZVzW/Nd1MregTu187P/iyi4O9tQludYalxdHDXgebEA
-         m6B5JLub5NAaJ1uu/fg0cc4rkf490UOvrQsC7ZhZyx7RXUgWbflrzBlBN6XG+y8Z2t7t
-         9pU02aWksgYKAWnzGd4/ISRumKp9v2CLIgKTjD7tgMvO6p5ndp36pOhR/OyszUuEjC0O
-         3g65z1iEYkf328rbYAC7RSUxu1U3jQUg/HrN/go82OGPFRjXejVoPI0or7n10d/30SWz
-         9L8w==
-X-Forwarded-Encrypted: i=1; AL+hErHuAciHxeDbsiBliDAX4fhZ47mZ8xDiqh5AcTQJLaBcUtPQrTYOkYeZdMeocY1CH8Cmcyl0ueKs@lists.infradead.org
-X-Gm-Message-State: APuU4Z/ouIT870egTXPKVB8srcoi+yd9TNrODpMmLiMTY8bxCPzNp+MN
-	h8JP9YBPJyAeJyKZtmMRaxYYWCXas4Jw0wDkGjauzlmYPLQQce5Sal7WWSf+m7n8DszkRh1fpeB
-	/X/eL/QCJuwGKjfs9VtTLXw9B2XxoZik=
-X-Gm-Gg: AZFdTZfYOHM5ySw06YAYFc6Uo/cIdK/qibNOZ7t3WBBWiEJhpEMVxTzulJk4WuUeHHN
-	wfMOpPE02kmRJ/pgvkf8glm1TNNVXXtCxfP8+7jGyal5Rl7aSjvViOz1V0IJUhpu7RkdIDTLhE3
-	lw+3yTKoHQsasZTF29V2KmjHxh6lSq5yQkBx15COKksmN4uDD+HD5m8od6SnnTLXxaEX5Uw8dyL
-	/0BkQs0TO4+9cBWFkDn8AXqk9H2YJxoX9UxDU1rXF3N/yZVJtvVqaciCx62zayogoIUCUqclpRZ
-	tnfQf3BtWNVVX8GPFRBiNFpK9o+7vFlnSURL+grqy8ssMvzgVX/X8K0Df2shLZ7RFsouUeyrr3y
-	bAaLv4OSRySgILbPRf4zp8+UARHvrGoyx4HqJew+N4xayYl3/fn8xRZLbbuGl8iMOFT5oomEztj
-	+oVBEUUKpfhcs+IrlvOBo1P8Yq5WxoVdMuLzTGrJeZCxJvjrXbbQ==
-X-Received: by 2002:a05:6820:80a:b0:71c:20f4:8a31 with SMTP id
- 006d021491bc7-71c5fc526b7mr5433829eaf.71.1797218705479; Sun, 13 Dec 2026
- 19:25:05 -0800 (PST)
+	Tue, 15 Dec 2026 19:49:32 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DaBjFQVNCqqQ6jv4IxpJ9nSWfG1c25S28AC8WaWStD/tvSMNgqMcYD7wWoKM1nurc/eOpbzsqsloobn7S3fUVLDGaOOeGvM2hZc/B2st/SMYrZuTvXzYs19DnfcLL9xVSuZcoSjUyy3Qh2x6aDHNQPbY2RP/NTVm/ErdgceurGj4peAiNl6vYm2ZrpQlbW+QvK6gPR4iZ1ONNZLiJW/MDDz6gzsemdpx9KN0/0xOWceBP6bx5HFdipbfU2x1GeIjYKjWzb2nPO5FdAZlSnZuAdXjuquQyUvMPYx1ws0eUqSeZ2eFRELdsed7PK47EBM1WfvG/f6A7UWqrFKd2EOuOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4GSkyQfc0qhY+NQbqmr8ioeYVRDfwQDLMQqpAWBXO7k=;
+ b=FYsliy60aYLMkv9RKvPSzh+am+TUudqvP6J3wInCVTFEEXxgscvo8+GqeKE6PsKThioMIzp2qYJHZzk8iC4GC0hoeRBF8DBhxZCA7jm4A66Byykni7R+m7OykiQZ0jKqrWfxk5MzjyQzry+1ndERFckp9C3u4McWHLrGWdD2f9hMXEdBjJi6OdVXiZV+HLA2ho4vn2OurIIBudfG6Fvd9+Sm9OWE0ld2hZqB/Sp6Le6ZklEXo65a6Gk+MddT6gs8vg/AxycaQs4pns37rA0N8ecqcA1weaXxK23MhEhgN0As0/2kFjt8lYd2Nu/QYmv2eTsoU/11JfDKbgmNYBeXTg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4GSkyQfc0qhY+NQbqmr8ioeYVRDfwQDLMQqpAWBXO7k=;
+ b=Gk9V5Lm5pWJn57WpsvwRmVrfMoUlykn68Kzjd4k4wrr3la5NduiTCWw/uM/UNPkNXwBpdjmptj5pJOmVvirOqYdYgMlzToJGlJEZunyhcfaOGafnbJWnqmDAv0AWIvkFekuLGqErMmbAdQIAY/BnZXogIqPsBRDa4w8Srv4oRgp1LUhYO1E28UEGag0nmZGnfxKRW8GRnL/OXIFTQNg8+RHSa2GTypfYgZrXn/6K8m8HJQWIJZVGrNyHCAlVhyphBulZO2AtmaMCIV4p4VE3nQJp6Cj+7xrgKeXP1pAOgsn1VUJFD7MIMrdYeuOECLh62lXgKs0wJeZty6yYbbQ9EQ==
+Received: from AM8P190MB0963.EURP190.PROD.OUTLOOK.COM (2603:10a6:20b:1c6::7)
+ by BR2P190MB2797.EURP190.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 15 Dec 2026
+ 19:49:23 +0000
+Received: from AM8P190MB0963.EURP190.PROD.OUTLOOK.COM
+ ([fe80::b71:5336:8fd0:af6]) by AM8P190MB0963.EURP190.PROD.OUTLOOK.COM
+ ([fe80::b71:5336:8fd0:af6%6]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
+ 19:49:22 +0000
+Message-ID: <AM8P190MB0963B733E6D0C22BC201D4078F5F2@AM8P190MB0963.EURP190.PROD.OUTLOOK.COM>
+Date: Tue, 15 Dec 2026 20:49:21 +0100
+User-Agent: Mozilla Thunderbird
+To: alessio.ferri@mythread.it
+References: <20261109-bcma-ac-rev1-v4-0-de1262c18b54@mythread.it>
+Subject: Re: [PATCH wireless-next v4 00/10] bcma-ac-rev1: support 4352/4360
+ rev3 chips
+From: egc <egc112@outlook.com>
+Content-Language: nl, en-GB
+In-Reply-To: <20261109-bcma-ac-rev1-v4-0-de1262c18b54@mythread.it>
+X-ClientProxiedBy: AS9PR06CA0336.eurprd06.prod.outlook.com
+ (2603:10a6:20b:466::6) To AM8P190MB0963.EURP190.PROD.OUTLOOK.COM
+ (2603:10a6:20b:1c6::7)
+X-Microsoft-Original-Message-ID: <f728476b-d73b-4823-ad93-5aaba700deb5@outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261109-bcma-ac-rev1-v4-0-de1262c18b54@mythread.it> <20261109-bcma-ac-rev1-v4-7-de1262c18b54@mythread.it>
-In-Reply-To: <20261109-bcma-ac-rev1-v4-7-de1262c18b54@mythread.it>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Sun, 13 Dec 2026 19:24:29 -0800
-X-Gm-Features: Aa3M54oJAEFo3mrbBNKMqy8a32POzdqD7wQKEsaNEcAmqhdiWBoW3IYL5PVH9u4
-Message-ID: <CABOQOSX88gp=TLkoUGe_+mXzdQXNw4ZM1fMZckETpM-kN7UYPw@mail.gmail.com>
-Subject: Re: [PATCH wireless-next v4 07/10] firmware: bcm47xx_sprom: read
- ledbh4..ledbh15 from NVRAM
-To: Alessio Ferri <alessio.ferri@mythread.it>
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: AM8P190MB0963:EE_|BR2P190MB2797:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 7e7f55dd-a29e-42d4-a556-57bf651a0c12
+request-id: 1909a7f9-2a50-43bd-90e1-08df5ae4833a
+X-MS-Office365-Filtering-Correlation-Id: 1909a7f9-2a50-43bd-90e1-08df5ae4833a
+X-Microsoft-Antispam: BCL:0;ARA:14566002|24021099003|39105399006|4140399003|25010399006|8060799015|22141099003|37011999003|6090799003|5072599009|19110799012|15080799012|23021999003|40105399003|3412199025|26104999009|440099028;
+X-Microsoft-Antispam-Message-Info: =?utf-8?B?TmpMK0g2SXdic3dlZ01SQjg1Z05JZ2dzdjl2YWtEUWdyVURhN3hwL2hxd0Vi?=
+ =?utf-8?B?TVhPQVU0L3lPVDVWN2tPNm5sZURqWEEwL054VEE3bzlmRzRobUNyUTJwekkx?=
+ =?utf-8?B?dEVCbU5BRDJTaVZ5RlljaWJMQ3BTbnExZ0NyVzRvSkVsbUt1eTlpSjMyV29L?=
+ =?utf-8?B?M2g3WDRSMEZoVFhDNDZkMndoWmxZdkZOcXV0eFc0RjJlaWRrS1QwZUE3bERH?=
+ =?utf-8?B?ei95RW5NelpWWENsRmQ4OFZibk1SSzJZQVZlcmV4a2loVDZ2aEJqOXY5QlRu?=
+ =?utf-8?B?MUNyTFkvK2NLR3hVL0lKcDFYSDhZMmhDWVlQRENYUVlOc28vLzNxektGeGVJ?=
+ =?utf-8?B?aFFlR1B3YmNLU2ZPOVVtQ09RZ1U5YkRLemFmZEV6aEZ2SHhyV3JQcFM3ZjRG?=
+ =?utf-8?B?M004c1poYW13cXZWMHd1bXY3QzIxa3hoY0UvZytudlJHNnpPUFRLbTQ1V3FU?=
+ =?utf-8?B?QlFoc0lKdGJRd0REN0pNT1VxcDJEbEZoM2Jha0pZNzRsRGNSTmZkZE4zZUY4?=
+ =?utf-8?B?VTlNRlBTMDczSGVDZlJ6Y1dXa085bUJUL2FvczljZXhHSWpvZHhBSDhDSk9v?=
+ =?utf-8?B?VWxxcDcycHh5N2ZaQW5ZRW96aU9vSWsvQlRCdVJKWnZ5R1JDd21GWjVCN2sr?=
+ =?utf-8?B?NEhFTjJ3ZU1NNFpiS3hZeFlRTUMrck5vdFhIUjdHbTdZRjc0akhuOExHVVY0?=
+ =?utf-8?B?bU9ydWdRWGFPVVpTdUViN2x4azhzeVZnenVpSUpJN1NCZVBIbkt5NERreWVh?=
+ =?utf-8?B?Z3NrdWw2VE00QW5SdnlYUlpnYklHbnMrcVNkeTQ1eEh0UkV0MG9wSklTNGYv?=
+ =?utf-8?B?aEcwOG5uWVVuR2wrM3VqTW5VVUgyMFBmVzJQdVl3WGdBbHZrS1FhUk55eGNV?=
+ =?utf-8?B?cE9aTjUxMGUrQyttMm5LeHRtajR1QlluSlBuTWIvL1pGV1M5MndEWW1HL0ds?=
+ =?utf-8?B?NUVWd2REUzUwalhyR3JtN0E4c0s5M1dlVzBOMjFzRm5BdUVuWmNsYW9tS3lM?=
+ =?utf-8?B?bHEza0k0SEdRU3RBMjY4dnNmdFI1TUJkTjBKOVJabzVNYSt1U3RzbzBTZ3Ru?=
+ =?utf-8?B?U3I1VWJ2bGZVQUd1Q05EY2IxUktVK3dWejJHQ1EzLzM5OFUxb01HSDVpeDNP?=
+ =?utf-8?B?QWVyUXZ4dDBybkp5RlppZ095bkJKSHhmcmpvdlFhajVXa2Vyd1NBWEo2Wk5O?=
+ =?utf-8?B?YzJVTVBUT2RTZ29wMnBSZ2RiSzRReXcyNzhQQ3RORnFOK3RvOVNWUEk1T1Jx?=
+ =?utf-8?B?dmEwYkRwcUswZHZrRWgvcnJHNlZ4Z212L2lveWJMQVEwL0Q5VlpFYlMzZUlU?=
+ =?utf-8?B?bnpEd0ZXenpWbzlwNzNkUG9MMU9wYjRoU3ozd0xtYW5MbEFTVXdVeWhkMVBL?=
+ =?utf-8?B?cTZUZVV2L05maEE9PQ==?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZkFBV1lBakhSQUVGK1BOUW5IR1lZOXp4NGRJYkxESXU0VUVyN20wWStNajVL?=
+ =?utf-8?B?aElhTDBOdnI5ekJibklkZXVaNU56SXA1ZXFDU0RrUGg0SThmMDY3VndIdHpX?=
+ =?utf-8?B?NHE0cXM5cnQ0U2dJSTl5K2cxbFJ1dkRBODFJWXUvQWYwang4UWQ5MXpZdXVh?=
+ =?utf-8?B?UnU1R2lXR01OWFl1eG13MXRPOCtnSGJtdm9IWEV6WmtMaWMwTXdCK1I0dUx2?=
+ =?utf-8?B?ZmZQeW9INEF4dkh4cVB3R0FEUXQ5b3E1YjRWekdSMWJhOG5ITFhDK3h3S1Rs?=
+ =?utf-8?B?cTFnT2NubzQzYjd5WVU4WnF1b0N2S3k3STNiLzVGSlk5bEFHL2dLbitSQ0lE?=
+ =?utf-8?B?aHM3UkNvSXl1R3kwd2xzV1lybE5mTXRXU2tUWSs5U1RuS25jN1R5MHNpR0Q4?=
+ =?utf-8?B?VGRLNGNjaUpRVC9xN1AvYWFiL2JiVUJtQ284RnB1QVA2LytHR0JUYTh1Q0Uv?=
+ =?utf-8?B?RktoSlFuQXd4WjNIaURlYXhqTWdNYzRHbm11ZXZuQXNybWFKM3VpMmp6Tlh0?=
+ =?utf-8?B?RElQV29YdU5rTkNKUTg1YzNURVEvelY0UnpzdDBERi9yN3JZUC9hQ1ZtNlI0?=
+ =?utf-8?B?bjhaYjZmb2ZnbTVYUUpmK0xINFVyU3dSYkJCRENpMjcrdTZJTDE0dDduVTkx?=
+ =?utf-8?B?N1hwSGJWWFpkTDVwNGw2WnZQNDNzblRhNTNHZ1hxMkZ5ckZwOU9wSUVzT2Ry?=
+ =?utf-8?B?emw2OG5FUzhzbVZvUnhBVUVLeWM0K3c1c21MckU4RkE2VkxXUjdaY2I2dWUr?=
+ =?utf-8?B?RG9jQnBRc2JXdkN0dEExOURuU3IwUDFqbzd6bkVzeS9Sdk5UTUxPSkNvMlJE?=
+ =?utf-8?B?SW8wSkhMb1lvRURRSTF0K1JGS2Vvd2d2elQ2TEdrUkhBMmNQbzlNUm1GbkdX?=
+ =?utf-8?B?V3FGSUR0b2ZhZllGUktPeG5KYSs1cWdlMTYzRFUzMElIc3lVOWJYcTlnRnla?=
+ =?utf-8?B?K2ZTU3h3VFpWbXpOSk1Felk0S200YU92YXE5SktGVGQxekROYVZDMDJ6OUF6?=
+ =?utf-8?B?ZVNUYkp0bnFUQmlCNWxxc0xOTll2VkdqWGpBU0J5Y3Iwd3EzWVFQR0xIOUFx?=
+ =?utf-8?B?YXhCN0NGdG9NaGx6Q1FxS2tiOHZTZkhRbjZDK1BsR0dLZlBYUGVwT0p1b09n?=
+ =?utf-8?B?U0k2RUVheFZuRTVrczlzalpFak5YT1ZJaEZlSGJvN0NpU01KdlRDMXlnUmxC?=
+ =?utf-8?B?M0c2b0pBckRsZUF6VFpSeWlmOUF2Q2ZvQ0VVYytLNmFveCtFQXNJNmJRY0VK?=
+ =?utf-8?B?S3VORDBiUHduSFFGTUhHN1N5Y3ZWUVQwNm54RHZWUWZTVEF5eXU4aGYrNDd4?=
+ =?utf-8?B?TkMwRVJ2eWZzbFNrdGg0V01heGcxb2xTUzBBT0E2VFEwUlhsdm42Sk1zcFJy?=
+ =?utf-8?B?bk5WdDZIa04vaEc0MTRNbUFkM3pDZVRIVStWTCt5RDRSWVQ1V3JvNEdyS1FE?=
+ =?utf-8?B?Y3EvZk93SmN4ek1yL2xCZFcxcSt5aWY4UGRHcXI1aFVHUlpIWHZmbnJNWk1r?=
+ =?utf-8?B?R3IxMTI4R0grODh1VGd5eFptUG1tbzNqcFpvQjBzOG1xMHNRZUExSEdWeXho?=
+ =?utf-8?B?RDZyZXR2L3hZdUMwNTNFVDhWQkszOUx4dFQ3UGJGUjRjWUhhN3F1THFibWhW?=
+ =?utf-8?B?M3hGKzFWNStzL0RsR1Z4bEwwbFVtcExlbjJIdTV0NWE5QlB4TU40NUFFenJC?=
+ =?utf-8?B?eElmQTdoZHhJMTAzUDhqalR2T0pETHhRWmxsVnhZcy9wMDVzOXYzc2psMzZF?=
+ =?utf-8?B?d29RYVlpRUxiMzNXeHAybEpsL1pKVFFDNHdpZW1CNEM0RGpESk1xTTgwOVF1?=
+ =?utf-8?B?cE4zelY1aUt5Smg0M3BLR2s0bkJEandGc2JwRy9icXNQYjh2UXgrNlF6R3RF?=
+ =?utf-8?B?ektQSk9CZnQrbm9xYnJ2S1l2aysvUUFSSFkwK1NnY0t6VDRFcXZhQUZFKzhF?=
+ =?utf-8?Q?DO6LFUJ9QUhHqRdyhrkiiJQjBHN1HhaU?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1909a7f9-2a50-43bd-90e1-08df5ae4833a
+X-MS-Exchange-CrossTenant-AuthSource: AM8P190MB0963.EURP190.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:49:22.7574
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR2P190MB2797
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_192506_782621_5C01C55E 
-X-CRM114-Status: GOOD (  31.76  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261215_114931_648597_90FD1EBA 
+X-CRM114-Status: GOOD (  12.23  )
+X-Spam-Score: 1.9 (+)
 X-BeenThere: b43-dev@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,248 +154,56 @@ List-Post: <mailto:b43-dev@lists.infradead.org>
 List-Help: <mailto:b43-dev-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/b43-dev>,
  <mailto:b43-dev-request@lists.infradead.org?subject=subscribe>
-Cc: vit9696 <vit9696@protonmail.com>, ville+git@takio.fi, linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, egc112@msn.com, b43-dev@lists.infradead.org, Michael Buesch <m@bues.ch>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: egc112@msn.com
+Cc: vit9696@protonmail.com, ville+git@takio.fi, linux-wireless@vger.kernel.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, egc112@msn.com, b43-dev@lists.infradead.org, m@bues.ch
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"; Format="flowed"
 Sender: "b43-dev" <b43-dev-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 13 Dec 2026 at 16:09, Alessio Ferri <alessio.ferri@mythread.it> wrote:
->
-> Add gpio_ext[] for the LED behaviours of GPIO 4-15 and fill it from
-> NVRAM ledbh4..ledbh15.
->
-> bcm47xx_fill_sprom() is reached only through the SPROM fallback, so the
-> NVRAM of a bcma device with a SPROM of its own is never read. Add
-> bcm47xx_sprom_fill_bcma_nvram(), which bcma calls after extracting the
-> SPROM, to read the variables the SPROM has no word for on top of it.
-> The bcma prefix lookup moves into a helper shared by both paths.
-This patch causes bcma and bcm47xx_sprom to be quite tightly coupled.
-Would be better if this feature still works when bcma=m. This mainly
-matters on ARM SoCs.
-I'll let the maintainers decide if this is okay or not.
-
->
-> Signed-off-by: Alessio Ferri <alessio.ferri@mythread.it>
-> ---
->  drivers/bcma/sprom.c                      |  3 ++
->  drivers/firmware/broadcom/bcm47xx_sprom.c | 86 +++++++++++++++++++++++--------
->  include/linux/bcm47xx_sprom.h             | 15 ++++++
->  include/linux/ssb/ssb.h                   |  1 +
->  4 files changed, 83 insertions(+), 22 deletions(-)
->
-> diff --git a/drivers/bcma/sprom.c b/drivers/bcma/sprom.c
-> index 339111519..0d562d5d4 100644
-> --- a/drivers/bcma/sprom.c
-> +++ b/drivers/bcma/sprom.c
-> @@ -11,6 +11,7 @@
->
->  #include <linux/bcma/bcma.h>
->  #include <linux/bcma/bcma_regs.h>
-> +#include <linux/bcm47xx_sprom.h>
->  #include <linux/pci.h>
->  #include <linux/io.h>
->  #include <linux/dma-mapping.h>
-> @@ -847,6 +848,8 @@ int bcma_sprom_get(struct bcma_bus *bus)
->                 else
->                         bcma_sprom_extract_r8(bus, sprom);
->                 kfree(sprom);
-> +               /* Most hosts have no NVRAM: ignore the result. */
-> +               bcm47xx_sprom_fill_bcma_nvram(bus, &bus->sprom);
->         }
->
->         return err;
-> diff --git a/drivers/firmware/broadcom/bcm47xx_sprom.c b/drivers/firmware/broadcom/bcm47xx_sprom.c
-> index 956ce2099..e2c4e3307 100644
-> --- a/drivers/firmware/broadcom/bcm47xx_sprom.c
-> +++ b/drivers/firmware/broadcom/bcm47xx_sprom.c
-> @@ -29,6 +29,7 @@
->  #include <linux/bcm47xx_nvram.h>
->  #include <linux/bcm47xx_sprom.h>
->  #include <linux/bcma/bcma.h>
-> +#include <linux/err.h>
->  #include <linux/etherdevice.h>
->  #include <linux/hex.h>
->  #include <linux/if_ether.h>
-> @@ -204,6 +205,20 @@ static void nvram_read_alpha2(const char *prefix, const char *name,
->         memcpy(val, buf, 2);
->  }
->
-> +/* Variables read from NVRAM whether or not the SPROM itself comes from it. */
-> +static void bcm47xx_sprom_fill_nvram_only(struct ssb_sprom *sprom,
-> +                                         const char *prefix, bool fallback)
-> +{
-> +       char name[sizeof("ledbh15")];
-> +       int i;
-> +
-> +       for (i = 0; i < ARRAY_SIZE(sprom->gpio_ext); i++) {
-> +               snprintf(name, sizeof(name), "ledbh%d", i + 4);
-> +               nvram_read_u8(prefix, NULL, name, &sprom->gpio_ext[i], 0xff,
-> +                             fallback);
-> +       }
-> +}
-> +
->  /* This is one-function-only macro, it uses local "sprom" variable! */
->  #define ENTRY(_revmask, _type, _prefix, _name, _val, _allset, _fallback) \
->         if (_revmask & BIT(sprom->revision)) \
-> @@ -241,6 +256,8 @@ static void bcm47xx_sprom_fill_auto(struct ssb_sprom *sprom,
->         ENTRY(0xfffffffe, u8, pre, "ledbh1", gpio1, 0xff, fb);
->         ENTRY(0xfffffffe, u8, pre, "ledbh2", gpio2, 0xff, fb);
->         ENTRY(0xfffffffe, u8, pre, "ledbh3", gpio3, 0xff, fb);
-> +       if (sprom->revision)
-> +               bcm47xx_sprom_fill_nvram_only(sprom, pre, fb);
->
->         ENTRY(0x0000070e, u16, pre, "pa0b0", pa0b0, 0, fb);
->         ENTRY(0x0000070e, u16, pre, "pa0b1", pa0b1, 0, fb);
-> @@ -811,45 +828,70 @@ static void bcm47xx_sprom_apply_prefix_alias(char *prefix, size_t prefix_size)
->         }
->  }
->
-> -static int bcm47xx_get_sprom_bcma(struct bcma_bus *bus, struct ssb_sprom *out)
-> +/*
-> + * The NVRAM prefix of a bcma bus's variables: pci/<bus>/<slot>/ or its
-> + * devpathN alias for a PCI device, sb/<core>/ for the SoC's own core.
-> + * Returns the prefix, NULL for a SoC bus without an 802.11 core, or an
-> + * error pointer for a host type NVRAM knows nothing about. *fallback is
-> + * set when the caller may fall back to unprefixed variables.
-> + */
-> +static char *bcm47xx_sprom_bcma_prefix(struct bcma_bus *bus, char *buf,
-> +                                      size_t size, bool *fallback)
->  {
-> -       struct bcma_boardinfo *binfo = &bus->boardinfo;
->         struct bcma_device *core;
-> -       char buf[10];
-> -       char *prefix;
-> -       bool fallback = false;
->
-> +       *fallback = false;
->         switch (bus->hosttype) {
->         case BCMA_HOSTTYPE_PCI:
-> -               memset(out, 0, sizeof(struct ssb_sprom));
->                 /* On BCM47XX all PCI buses share the same domain */
->                 if (IS_ENABLED(CONFIG_BCM47XX))
-> -                       snprintf(buf, sizeof(buf), "pci/%u/%u/",
-> +                       snprintf(buf, size, "pci/%u/%u/",
->                                  bus->host_pci->bus->number + 1,
->                                  PCI_SLOT(bus->host_pci->devfn));
->                 else
-> -                       snprintf(buf, sizeof(buf), "pci/%u/%u/",
-> +                       snprintf(buf, size, "pci/%u/%u/",
->                                  pci_domain_nr(bus->host_pci->bus) + 1,
->                                  bus->host_pci->bus->number);
-> -               bcm47xx_sprom_apply_prefix_alias(buf, sizeof(buf));
-> -               prefix = buf;
-> -               break;
-> +               bcm47xx_sprom_apply_prefix_alias(buf, size);
-> +               return buf;
->         case BCMA_HOSTTYPE_SOC:
-> -               memset(out, 0, sizeof(struct ssb_sprom));
->                 core = bcma_find_core(bus, BCMA_CORE_80211);
-> -               if (core) {
-> -                       snprintf(buf, sizeof(buf), "sb/%u/",
-> -                                core->core_index);
-> -                       prefix = buf;
-> -                       fallback = true;
-> -               } else {
-> -                       prefix = NULL;
-> -               }
-> -               break;
-> +               if (!core)
-> +                       return NULL;
-> +               snprintf(buf, size, "sb/%u/", core->core_index);
-> +               *fallback = true;
-> +               return buf;
->         default:
-> +               return ERR_PTR(-EINVAL);
-> +       }
-> +}
-> +
-> +int bcm47xx_sprom_fill_bcma_nvram(struct bcma_bus *bus, struct ssb_sprom *out)
-> +{
-> +       char buf[10];
-> +       char *prefix;
-> +       bool fallback;
-> +
-> +       prefix = bcm47xx_sprom_bcma_prefix(bus, buf, sizeof(buf), &fallback);
-> +       if (IS_ERR(prefix))
-> +               return PTR_ERR(prefix);
-> +       bcm47xx_sprom_fill_nvram_only(out, prefix, fallback);
-> +       return 0;
-> +}
-> +
-> +static int bcm47xx_get_sprom_bcma(struct bcma_bus *bus, struct ssb_sprom *out)
-> +{
-> +       struct bcma_boardinfo *binfo = &bus->boardinfo;
-> +       char buf[10];
-> +       char *prefix;
-> +       bool fallback;
-> +
-> +       prefix = bcm47xx_sprom_bcma_prefix(bus, buf, sizeof(buf), &fallback);
-> +       if (IS_ERR(prefix)) {
->                 pr_warn("Unable to fill SPROM for given bustype.\n");
-> -               return -EINVAL;
-> +               return PTR_ERR(prefix);
->         }
-> +       memset(out, 0, sizeof(struct ssb_sprom));
->
->         nvram_read_u16(prefix, NULL, "boardvendor", &binfo->vendor, 0, true);
->         if (!binfo->vendor)
-> diff --git a/include/linux/bcm47xx_sprom.h b/include/linux/bcm47xx_sprom.h
-> index 40a7da3ef..47e9922ec 100644
-> --- a/include/linux/bcm47xx_sprom.h
-> +++ b/include/linux/bcm47xx_sprom.h
-> @@ -9,6 +9,7 @@
->  #include <linux/types.h>
->  #include <linux/vmalloc.h>
->
-> +struct bcma_bus;
->  struct ssb_sprom;
->
->  #ifdef CONFIG_BCM47XX_SPROM
-> @@ -28,4 +29,18 @@ static inline int bcm47xx_sprom_register_fallbacks(void)
->  };
->  #endif
->
-> +/*
-> + * Fill the NVRAM-only variables of a bcma bus whose SPROM was read from the
-> + * device. Like the SPROM fallback, only with bcma built in.
-> + */
-> +#if defined(CONFIG_BCM47XX_SPROM) && IS_BUILTIN(CONFIG_BCMA)
-> +int bcm47xx_sprom_fill_bcma_nvram(struct bcma_bus *bus, struct ssb_sprom *out);
-> +#else
-> +static inline int bcm47xx_sprom_fill_bcma_nvram(struct bcma_bus *bus,
-> +                                               struct ssb_sprom *out)
-> +{
-> +       return -EOPNOTSUPP;
-> +}
-> +#endif
-> +
->  #endif /* __BCM47XX_SPROM_H */
-> diff --git a/include/linux/ssb/ssb.h b/include/linux/ssb/ssb.h
-> index a89bdbf56..91de70aa3 100644
-> --- a/include/linux/ssb/ssb.h
-> +++ b/include/linux/ssb/ssb.h
-> @@ -76,6 +76,7 @@ struct ssb_sprom {
->         u8 gpio1;               /* GPIO pin 1 */
->         u8 gpio2;               /* GPIO pin 2 */
->         u8 gpio3;               /* GPIO pin 3 */
-> +       u8 gpio_ext[12];        /* GPIO pins 4-15, NVRAM ledbh4-15 only */
->         u8 maxpwr_bg;           /* 2.4GHz Amplifier Max Power (in dBm Q5.2) */
->         u8 maxpwr_al;           /* 5.2GHz Amplifier Max Power (in dBm Q5.2) */
->         u8 maxpwr_a;            /* 5.3GHz Amplifier Max Power (in dBm Q5.2) */
->
-> --
-> 2.34.1
->
->
-
-_______________________________________________
-b43-dev mailing list
-b43-dev@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/b43-dev
+T24gTW9uLCBOb3YgMDksIDIwMjYgYXQgMDI6MTc6NTBBTSArMDEwMCwgQWxlc3NpbyBGZXJyaSB3
+cm90ZToKID4gTW9zdCBvZiB0aGUgc2VyaWVzIHdhcyB0ZXN0ZWQgYnkgRXJpayBDb25pamluIGFu
+ZCBWaWxsZSBUYWtpbywgYm90aCBhcmUKID4gY2MtZWQsIGJ1dCBpIGRvbid0IGtub3cgaWYgaSBj
+YW4gcHV0IHRoZWlyIHRlc3RlZCBieSBkaXJlY3RseSBpbiB0aGUKID4gY29tbWl0IG15c2VsZiBv
+ciBpZiBpdCBpcyBhIHZlcnkgc3VzcGljaW91cyB0aGluZyB0byBkby4KClRlc3RlZC1ieTogRXJp
+ayBDb25pam4gPGVnYzExMkBtc24uY29tPiAjIE5ldGdlYXIgUjcwMDAsIExpbmtzeXMgRUE2OTAw
+LCAKTmV0Z2VhciBSNjQwMCB2MgoKV2hhdCB0aGlzIGNvdmVycywgc28gaXQgaXMgbm90IHJlYWQg
+YXMgbW9yZSB0aGFuIGl0IGlzOgoKTW9zdCBvZiBteSB0ZXN0aW5nIHJhbiBvbiB0aGUgc2FtZSBj
+aGFuZ2VzIGFzIGNhcnJpZWQgaW4gT3BlbldydAoodGhlIGJjbWEgcGF0Y2ggb2YgdGhlIGttb2Qt
+YjQzLW5leHQgcHVsbCByZXF1ZXN0KSwgb24gT3BlbldydCBtYWluCndpdGggNi4xOCwgbm90IG9u
+IHY0IGJ5dGUgZm9yIGJ5dGUuIEFsbCBib2FyZHMgYXJlIE5vcnRoc3RhciByb3V0ZXJzCndpdGhv
+dXQgYW4gU1JPTSBvbiB0aGUgcmFkaW9zLCBzbyB0aGUgcmFkaW8gZGF0YSBjb21lcyB0aHJvdWdo
+IHRoZQpOVlJBTSBmYWxsYmFjayAoc3JvbXJldj0xMSksIGFuZCBhbGwgdGhlaXIgQkNNNDM2MHMg
+YXJlIGNoaXAgcmV2IDM6CgotIE5ldGdlYXIgUjcwMDAgYW5kIExpbmtzeXMgRUE2OTAwOiBib3Ro
+IEJDTTQzNjBzIChjb3JlIHJldiA0MikgY29tZQogwqAgdXAgYW5kIGhhdmUgcnVuIHRoZSBvdXQt
+b2YtdHJlZSBiNDMtbmV4dCBkcml2ZXIgdW5kZXIgbG9hZCBmb3IgbWFueQogwqAgaG91cnMsIHdp
+dGggbm8gYmNtYSBlcnJvcnMuCi0gVGhlIFBNVS9QTEwsIHRoZSBQQ0llMiBIVCByZXF1ZXN0LCBG
+T1JDRUhUIGFuZCB0aGUgTlZSQU0gcGFydHMKIMKgIChyZXZpc2lvbiAxMSBmaWVsZHMsIGxlZGJo
+NC0xNSwgYm9hcmRmbGFnczMpIHJ1biBvbiB0aGVzZSBib2FyZHMuCgpJIHRoZW4gYXBwbGllZCB2
+NCAwMS0wOSB0byB0aGUgc2FtZSA2LjE4IHNvdXJjZXMgYW5kIGNvbXBhcmVkIHRoZQpyZXN1bHQg
+d2l0aCB3aGF0IEkgdGVzdGVkLiBUaGUgQkJQTEwgdmFsdWVzIHY0IGNvbXB1dGVzIGNvbWUgb3V0
+IGF0CnRoZSBjb25zdGFudHMgSSB0ZXN0ZWQgKFBMTF9DVEwyIDB4MGMzMSwgUExMX0NUTDMgMHgx
+MDBlKS4gVGhlIHR3bwpiZWhhdmlvdXIgY2hhbmdlcyB0aGF0IHJlYWNoIHRoZXNlIGJvYXJkcyBJ
+IGNoZWNrZWQgb24gYSBOZXRnZWFyClI2NDAwIHYyIChCQ000MzMxICsgQkNNNDM2MCByZXYgMykg
+ZnJvbSBhIGNvbGQgc3RhcnQ6CgotIDAyLzEwIHNraXBzIHRoZSBCQlBMTCB3aGVuIEhUIGlzIGFs
+cmVhZHkgdXA6IG9uIHRoaXMgYm9hcmQgdGhlCiDCoCBCQ000MzYwIGNvbWVzIHVwIHdpdGhvdXQg
+SFQgKENMS0NUTFNUIDB4MDAwMTAwNDApIGFuZCB3aXRoIGEgNDAgTUh6CiDCoCBBTFAgY2xvY2ss
+IHNvIHY0IHByb2dyYW1zIHRoZSBQTEwuIFRoYXQgbWF0dGVycyBoZXJlOiB0aGUgUExMIHN0YXJ0
+cwogwqAgYXQgUExMX0NUTDMgMHgwMDEzMzMzMyBvbiB0aGlzIGJvYXJkLgotIDA0LzEwIHNldHMg
+QVNZTkNHUElPIG9uIGV2ZXJ5IGNoaXBjb21tb24gcmV2ID49IDIxOiBDT1JFQ1RMIGdvZXMKIMKg
+IGZyb20gMHgzOSB0byAweDNkIG9uIHRoZSBTb0MgKGNjcmV2IDQyKSBhbmQgZnJvbSAweDA4IHRv
+IDB4MGMgb24gdGhlCiDCoCBCQ000MzMxIChjY3JldiAzNyk7IHRoZSBCQ000MzYwIGFscmVhZHkg
+aGFzIGl0LiBCb3RoIHJhZGlvcyBjb21lIHVwCiDCoCBhbmQgcGFzcyB0cmFmZmljLCBhbmQgdGhl
+IEdQSU8gYnV0dG9ucyBhcmUgc3RpbGwgcmVnaXN0ZXJlZC4KCk5vdCBjb3ZlcmVkOiBjaGlwIHJl
+diA0IGFuZCBsYXRlciAoMDIvMTAsIDAzLzEwKSwgdGhlIHNpbmdsZS1iYW5kIFBDSQpJRHMgMHg0
+M2ExLzB4NDNhMi8weDQzYjIsIGEgcmFkaW8gd2l0aCBhIHJlYWwgU1JPTSwgYW5kIDEwLzEwIChi
+NDMKaXRzZWxmOyB0aGVzZSBib2FyZHMgcnVuIGI0My1uZXh0KS4KCkVyaWsKCgoKX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KYjQzLWRldiBtYWlsaW5nIGxp
+c3QKYjQzLWRldkBsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3Jn
+L21haWxtYW4vbGlzdGluZm8vYjQzLWRldgo=
